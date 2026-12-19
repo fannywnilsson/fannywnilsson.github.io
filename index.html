@@ -191,8 +191,10 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
 .ctl button:disabled{opacity:.25;cursor:default}
 .ststage{margin-top:80px}
 .ststage img{opacity:1;max-width:none;transition:none}
-.ststage img.scr{inset:auto;left:-1.84%;top:-3.1%;width:103.57%;height:auto}
-.ststage img.cards{inset:auto;left:-25.84%;top:80.17%;width:23.57%;height:auto}
+.concept .cw{position:relative}
+.concept .cw .vwrap{position:absolute;left:1.0417%;top:56.176%;width:44.444%;height:42.755%}
+.concept .cw video{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;background:#272c31}
+.concept .cw .snd{right:12px;bottom:12px}
 .protos2{grid-template-columns:1049fr 332fr;gap:1.9%}
 .protos2 video:first-child{aspect-ratio:1049/534;object-fit:cover}
 .protos2 video:last-child{aspect-ratio:332/534;object-fit:cover}
@@ -343,7 +345,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
   <section class="band">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
     <div class="navstage ststage" role="img" aria-label="Studio editor: create your bespoke soundtrack in moments">
-      <img class="scr" src="img/st2-head.png" alt=""><img class="cards" src="img/st2-cards.png" alt="">
+      <img class="scr" src="img/st2-head.png" alt="">
     </div>
     <h1 data-n="02">Studio</h1>
   </section>
@@ -356,7 +358,13 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
     </div>
   </section>
   <figure class="fig bleed concept">
-    <img src="img/st2-concept.png" alt="Concept screens: drag and drop a video, scene breakdown, a video still, sound effect player and a comment from a user">
+    <div class="cw">
+      <img src="img/st2-concept.png" alt="Concept screens: drag and drop a video, scene breakdown, sound effect player and a comment from a user">
+      <div class="vwrap">
+        <video src="media/st-ford.mp4" poster="media/st-ford-poster.jpg" autoplay muted loop playsinline aria-label="Ford Explorer ad made in the Studio concept"></video>
+        <button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><span class="ico"></span><span class="lbl">Sound on</span></button>
+      </div>
+    </div>
     <figcaption>Together with another designer I developed a visionary concept of Studio, told through the story of a use case.</figcaption>
   </figure>
   <figure class="fig">
@@ -622,7 +630,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
   }
 
   // Case videos with sound: autoplay muted, the visitor can turn sound on
-  document.querySelectorAll('.launch .vwrap').forEach(w => {
+  document.querySelectorAll('main .vwrap').forEach(w => {
     const v = w.querySelector('video'), b = w.querySelector('.snd'), lbl = b.querySelector('.lbl');
     if (!v.getAttribute('src')) { b.hidden = true; return; }
     const set = on => { v.muted = !on; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); lbl.textContent = on ? 'Sound off' : 'Sound on'; };

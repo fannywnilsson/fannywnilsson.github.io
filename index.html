@@ -112,7 +112,7 @@ p,figure{margin:0}
 .body p+p{margin-top:1.25em}
 .body .h{margin-bottom:1.25em}
 
-figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
+figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
 .fig{padding:0 var(--pad);margin-top:104px}
 .fig img,.fig video,.duo img,.duo video,.side img,.side video{width:100%;border-radius:4px}
 .fig.narrow{max-width:1173px;margin-inline:auto}
@@ -203,7 +203,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
 .carousel .track.drag{cursor:grabbing;scroll-snap-type:none}
 .carousel .track img{display:block;flex:none;width:min(971px,67.43vw);max-width:none;border-radius:6px;scroll-snap-align:start;user-select:none;-webkit-user-drag:none}
 .carousel .track::after{content:"";flex:none;width:1px}
-.cbar{display:flex;justify-content:space-between;align-items:center;gap:var(--pad);padding:12px var(--pad) 0}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:var(--pad);padding:16px var(--pad) 0}
 .cbar .cap{font-size:18px;line-height:1.35}
 .ctl{display:flex;align-items:center;gap:12px}
 .ctl .prog{width:120px;height:2px;background:rgba(0,0,0,.15);position:relative;overflow:hidden}
@@ -233,10 +233,10 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
   .about,.intro,.outcome,.side{grid-template-columns:1fr;gap:24px}
   .intro{padding-top:40px;row-gap:48px}
   .research .stack{display:contents}
-  .cv{grid-template-columns:1fr 1fr;row-gap:1.1em;padding-top:40px}
+  .cv{display:block;columns:2;column-gap:var(--pad);padding-top:40px}
   .cv>div{display:contents}
-  .cv p+p{margin-top:0}
-  .cv h2{margin-bottom:.6em}
+  .cv h2{column-span:all;margin-bottom:1.1em}
+  .cv p,.cv p+p{margin:0 0 1.1em;break-inside:avoid}
   .navpair{grid-template-columns:1fr;padding-left:var(--pad)}
   .carousel .track img{width:86vw}
   .ctl .prog{display:none}
@@ -246,14 +246,14 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
   .case .band h1{margin-top:24px}
   .case h1[data-n]::after{font-size:14px;top:1.2em}
   .outcome>div:first-child:empty,.side>div:first-child:empty{display:none}
-  .side figcaption{order:2}
+  .side figcaption{order:2;margin:16px 0 0}
   .foot{font-size:24px}
   .contact.foot{padding-top:96px}
   .next{font-size:40px}
   .grid,.duo{grid-template-columns:1fr 1fr}
   .fig{margin-top:64px}
 }
-@media(max-width:480px){.grid,.duo{grid-template-columns:1fr}}
+@media(max-width:480px){.grid,.duo{grid-template-columns:1fr}.protos2{display:flex;flex-direction:column;gap:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>

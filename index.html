@@ -204,8 +204,8 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
 .carousel .track img{display:block;flex:none;width:min(971px,67.43vw);max-width:none;border-radius:6px;scroll-snap-align:start;user-select:none;-webkit-user-drag:none}
 .carousel .track::after{content:"";flex:none;width:1px}
 .cbar{display:flex;justify-content:space-between;align-items:center;gap:var(--pad);padding:16px var(--pad) 0}
-.cbar .cap{font-size:18px;line-height:1.35}
-.ctl{display:flex;align-items:center;gap:12px}
+.cbar .cap{font-size:18px;line-height:1.35;flex:1;min-width:0}
+.ctl{display:flex;align-items:center;gap:12px;flex:none}
 .ctl .prog{width:120px;height:2px;background:rgba(0,0,0,.15);position:relative;overflow:hidden}
 .ctl .prog i{position:absolute;inset:0 auto 0 0;width:25%;background:#000;transition:transform .3s,width .3s}
 .ctl .count{font-size:15px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
@@ -253,7 +253,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
   .next{font-size:40px;padding-top:112px}
   .grid,.duo{grid-template-columns:1fr 1fr}
 }
-@media(max-width:480px){.grid,.duo{grid-template-columns:1fr}.protos2{display:flex;flex-direction:column;gap:16px}}
+@media(max-width:480px){.grid,.duo{grid-template-columns:1fr}.protos2{display:flex;flex-direction:column;gap:16px}.protos2 video:first-child,.protos2 video:last-child{aspect-ratio:auto;height:auto;object-fit:fill}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>

@@ -125,6 +125,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
 
 .navpair{display:grid;grid-template-columns:513fr 879fr;gap:16px;align-items:center;padding:56px var(--pad) 0}
 .navpair img{width:100%}
+.navfig figcaption{padding:0 var(--pad)}
 .morph{position:relative;container-type:inline-size;width:min(925px,calc(100% - 2 * var(--pad)));margin:80px auto 0;aspect-ratio:925/580;background:#121418;border-radius:8px;overflow:hidden}
 .morph>*{--u:calc(100cqw / 925);position:absolute;max-width:none;display:block}
 .morph .c{left:calc(150 * var(--u));width:calc(775 * var(--u));opacity:0;transform:translateY(calc(14 * var(--u)));transition:opacity .35s ease,transform .45s ease}
@@ -453,10 +454,13 @@ figcaption{font-size:18px;line-height:1.35;margin-top:12px;max-width:640px}
       <p>As lead designer, I worked with an engineer and a product manager to fix it. We started with a design sprint with designers from growth and the core product, and involved product and design leadership. The new navigation was rolled out gradually, first to colleagues, who gave feedback and reported bugs through Slack.</p>
     </div>
   </section>
-  <section class="navpair" aria-label="Design sprint and previous navigation">
-    <img src="img/nav-g-sprint.png" alt="Design sprint board in Figma">
-    <img src="img/nav-g-prev.png" alt="The previous top navigation with its menu open">
-  </section>
+  <figure class="navfig">
+    <div class="navpair">
+      <img src="img/nav-g-sprint.png" alt="Design sprint board in Figma">
+      <img src="img/nav-g-prev.png" alt="The previous top navigation with its menu open">
+    </div>
+    <figcaption>How the process looked like and previous top navigation</figcaption>
+  </figure>
   <section class="outcome">
     <div></div>
     <div class="body">

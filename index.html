@@ -658,15 +658,14 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
     const click = async () => { cur.classList.add('click'); await wait(140); cur.classList.remove('click'); };
     const MOVE = 1000;
     const steps = [
-      async () => { screen(0); at(170, 234); await wait(1500); },              // music page, hovering Music
+      async () => { screen(0); await wait(1500); },                            // music page, cursor stays put
       async () => { at(170, 109); await wait(MOVE); screen(1); await wait(1900); }, // hover Studio: promo panel
       async () => { at(100, 1110); await wait(MOVE); await click(); screen(2); await wait(900);   // open account menu
-                    at(563, 1000); await wait(MOVE); sub(true); await wait(700);             // hover Language: submenu slides out
-                    at(820, 832); await wait(MOVE); await wait(1100); },                     // move into the language list
+                    at(563, 1000); await wait(MOVE); sub(true); await wait(1800); },          // hover Language: submenu slides out
       async () => { sub(false); at(265, 44); await wait(MOVE + 100); await click(); screen(3); await wait(1500); }, // collapse sidebar
       async () => { at(39, 44); await wait(MOVE); await click(); screen(0); await wait(250); },        // expand again
     ];
-    at(170, 234);
+    at(1200, 700);
     (async () => {
       for (let k = 0; ; k = (k + 1) % steps.length) {
         while (st.closest('main').hidden || document.hidden) await wait(500);

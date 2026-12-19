@@ -145,6 +145,15 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
 .morph.new .mi .o{opacity:0;transition-delay:.6s}.morph.new .mi .n{opacity:1;transition-delay:.75s}
 .morph.new .sfull{opacity:1;transition:opacity .35s ease 1.5s}
 .morph.new .drop{opacity:0;transform:translateY(-4px) scale(.97);transition:opacity .25s ease,transform .3s ease}
+.morph .c{transform-origin:left top}
+.morph .rail{left:0;top:0;width:calc(39 * var(--u));opacity:0;transition:opacity .2s ease}
+.morph.new.col .sfull,.morph.new.col .mi .n{opacity:0;transition:opacity .25s ease 0s}
+.morph.new.col .sbg{transform:scaleX(.2617);transition:transform .7s cubic-bezier(.65,0,.3,1) .15s}
+.morph.new.col .c{transform:translateX(calc(-111 * var(--u))) scale(1.1432);transition:transform .7s cubic-bezier(.65,0,.3,1) .15s}
+.morph.new.col .rail{opacity:1;transition:opacity .3s ease .6s}
+.morph.new.uncol .sbg{transition:transform .7s cubic-bezier(.65,0,.3,1) .15s}
+.morph.new.uncol .c{transition:transform .7s cubic-bezier(.65,0,.3,1) .15s}
+.morph.new.uncol .sfull,.morph.new.uncol .mi .n{transition:opacity .3s ease .65s}
 .carousel.tall .track img{width:auto;height:min(580px,40.28vw)}
 .navgrid{margin-top:var(--sp-media);display:grid;gap:16px;overflow:hidden}
 .navgrid .r{display:flex;gap:1.111%;padding-left:1.111%;align-items:flex-start}
@@ -488,6 +497,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
     <span class="mi far" style="--ox:808;--oy:17.25;--nx:33.5;--ny:483.75;--i:7"><img class="o" src="img/nm-apps-o.png" alt="" style="--w:40.5;--l:-2"><img class="n" src="img/nm-apps-n.png" alt="" style="--w:45.5;--l:-22"></span>
     <span class="mi far" style="--ox:868.5;--oy:16.75;--nx:39;--ny:554.25;--i:8"><img class="o" src="img/nm-menu-o.png" alt="" style="--w:14;--l:-2"><img class="n" src="img/nm-menu-n.png" alt="" style="--w:126.5;--l:-28"></span>
     <img class="sfull" src="img/nm-side.png" alt="">
+    <img class="rail" src="img/nm-rail.png" alt="">
     <img class="drop" src="img/nm-drop.png" alt="">
   </section>
   <section class="carousel" aria-label="Examples of how the menu looks and behaves">
@@ -690,9 +700,12 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
   document.querySelectorAll('.morph').forEach(m => {
     if (still) { m.classList.add('new'); return; }
     let t = null, on = false;
-    const loop = () => { m.classList.toggle('new'); t = setTimeout(loop, m.classList.contains('new') ? 4200 : 2600); };
+    // old -> new -> collapsed -> new -> old
+    const steps = [[() => m.classList.add('new'), 3600], [() => { m.classList.remove('uncol'); m.classList.add('col'); }, 2800], [() => { m.classList.remove('col'); m.classList.add('uncol'); }, 2400], [() => { m.classList.remove('new', 'uncol'); }, 2600]];
+    let k = 0;
+    const loop = () => { const [fn, wait] = steps[k]; fn(); k = (k + 1) % steps.length; t = setTimeout(loop, wait); };
     new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && !on) { on = true; m.classList.remove('new'); t = setTimeout(loop, 1400); }
+      if (e.isIntersecting && !on) { on = true; k = 0; m.classList.remove('new', 'col', 'uncol'); t = setTimeout(loop, 1400); }
       else if (!e.isIntersecting && on) { on = false; clearTimeout(t); }
     }), {threshold: .4}).observe(m);
   });

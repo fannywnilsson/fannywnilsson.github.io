@@ -235,15 +235,6 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px;color
 .protos2 video:last-child{aspect-ratio:332/534;object-fit:cover}
 [hidden]{display:none!important}
 
-/* Case hero headers (2026-12-21) */
-.case .band.hero{background:var(--bandbg);padding:0}
-.hero.light .bar{color:#000}
-.hero .hv{position:absolute;top:54px;left:var(--pad);width:calc(100% - 2 * var(--pad));aspect-ratio:16/9;height:auto;max-width:none;object-fit:cover;border-radius:6px}
-.hero .hbg{position:absolute;top:54px;left:var(--pad);width:calc(100% - 2 * var(--pad));height:calc(100% - 54px - var(--hs,163px) * .9);max-width:none;object-fit:contain;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.case .hero.dsh h1{padding-bottom:.14em;margin-bottom:16px}
-.hero.nvh .navstage{position:absolute;margin:0;top:181px;right:0;width:min(79.86vw,calc((min(100svh,900px) - 181px) * 1.595))}
-.case .hero h1{position:relative;z-index:3;font-size:var(--hs,163px);line-height:1;white-space:nowrap;padding:0 var(--pad);margin:0 0 calc(16px - var(--hs,163px) * .15)}
-.case .hero h1 .ch{padding-bottom:.25em;margin-bottom:-.25em}
 main.case{transition:background-color .9s ease,color .9s ease}
 figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 .ctl button{color:inherit}
@@ -275,10 +266,6 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
   .dsdeck .row{grid-template-columns:1fr!important}
   .navstage{width:calc(100% - 2 * var(--pad));margin:72px var(--pad) auto}
   .case .band h1{margin-top:24px}
-  .hero .hv{top:56px}
-  .hero.nvh .navstage{position:relative;top:auto;right:auto;width:calc(100% - 2 * var(--pad));margin:72px var(--pad) auto}
-  .case .hero h1{white-space:normal;margin-top:24px}
-  .hero .hbg{top:56px;height:auto;aspect-ratio:1440/900}
   .case h1[data-n]::after{font-size:14px;top:1.2em}
   .outcome>div:first-child:empty,.side>div:first-child:empty{display:none}
   .side figcaption{order:2;margin:16px 0 0}
@@ -336,9 +323,11 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 
 <!-- CASE: ADAPT -->
 <main id="v-adapt" class="case" hidden data-tint="#292c31" data-ink="#fff">
-  <section class="band hero" style="--bandbg:#292c31">
+  <section class="band">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
-    <video class="hv" src="media/ad-launch.mp4" poster="media/ad-launch-poster.jpg" autoplay muted loop playsinline aria-label="The future of soundtracking, the Adapt launch film"></video>
+    <div class="navstage adstage" role="img" aria-label="The Adapt editor: stems expand, then the Adapt music and Adapt length panels open and close">
+      <img class="base" src="img/ad-e-collapsed.png" alt=""><img class="ly stems" src="img/ad-e-stems.png" alt=""><img class="ly music" src="img/ad-e-music.png" alt=""><img class="ly length" src="img/ad-e-length.png" alt=""><span class="cur" aria-hidden="true"><i></i></span>
+    </div>
     <h1>Adapt</h1>
   </section>
   <section class="intro">
@@ -404,9 +393,11 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 
 <!-- CASE: STUDIO -->
 <main id="v-studio" class="case" hidden data-tint="#fbe252" data-ink="#000">
-  <section class="band hero light" style="--bandbg:#fbe252">
+  <section class="band">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
-    <video class="hv" src="media/st-sidenav.mp4" poster="media/st-sidenav-poster.jpg" autoplay muted loop playsinline aria-label="Welcome to Studio animation"></video>
+    <div class="navstage ststage" role="img" aria-label="Studio editor: create your bespoke soundtrack in moments">
+      <img class="scr" src="img/st2-head.png" alt="">
+    </div>
     <h1>Studio</h1>
   </section>
   <section class="intro">
@@ -473,7 +464,7 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 
 <!-- CASE: NAVIGATION -->
 <main id="v-navigation" class="case" hidden data-tint="#4066ff" data-ink="#fff">
-  <section class="band hero nvh" style="--bandbg:#4066ff">
+  <section class="band">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
     <div class="navstage" role="img" aria-label="The new sidebar navigation: music page, promotional banner, expanded account menu and collapsed sidebar">
       <img class="on" src="img/nav-s1.png" alt=""><img src="img/nav-s2.png" alt=""><img src="img/nav-s3.png" alt=""><img src="img/nav-s4.png" alt=""><img class="ov" src="img/nav-s3-hl.png" alt="" style="left:16.703%;top:85%;width:19.568%"><img class="ov sub" src="img/nav-s3-sub.png" alt="" style="left:36.541%;top:68.966%;width:20%"><span class="cur" aria-hidden="true"><i></i></span>
@@ -542,9 +533,9 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 
 <!-- CASE: DESIGN STRATEGY -->
 <main id="v-design-strategy" class="case" hidden>
-  <section class="band hero dsh" style="--bandbg:#9692a5">
+  <section class="band right ds">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
-    <img class="hbg" src="img/ds-hero.png" alt="Artwork from the vision: a sound profile, an intro segment and generative music on a phone">
+    <div class="shots"><img src="img/ds-head.png" alt="Soundtrack with Magic, title slide of the vision deck"></div>
     <h1>Design strategy</h1>
   </section>
   <section class="intro">
@@ -613,22 +604,10 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
     }
     if (id === 'v-home') document.querySelectorAll('#work .on, .preview .col.on').forEach(x => x.classList.remove('on'));
     cur = id;
-    requestAnimationFrame(() => { fitTitles(); tint(); });
+    requestAnimationFrame(tint);
   };
   addEventListener('hashchange', show);
 
-  // case titles fill the width; on small screens the longest word fills it
-  const fitTitles = () => document.querySelectorAll('.case:not([hidden]) .hero h1').forEach(h => {
-    const band = h.parentElement, avail = band.clientWidth - 32, small = innerWidth <= 820;
-    h.style.setProperty('--hs', '100px');
-    const words = [...h.querySelectorAll(':scope > span')];
-    const w = small ? Math.max(...words.map(x => x.getBoundingClientRect().width)) : words[words.length - 1].getBoundingClientRect().right - words[0].getBoundingClientRect().left;
-    let fs = avail / w * 100 * 0.985;
-    if (!small) fs = Math.min(fs, band.clientHeight * .62);
-    h.style.setProperty('--hs', fs.toFixed(1) + 'px');
-  });
-  addEventListener('resize', fitTitles);
-  document.fonts && document.fonts.ready.then(fitTitles);
   // the section with the carousel fades the page into the case colour
   const tint = () => {
     const m = document.querySelector('main.case:not([hidden])'), b = document.body;

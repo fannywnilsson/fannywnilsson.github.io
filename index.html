@@ -110,12 +110,12 @@ p,figure{margin:0}
 .band.right .shots img{height:min(40.8vw,588px,calc(100svh - 21svh - 120px));border-radius:4px 0 0 4px}
 
 .intro,.outcome,.side{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:var(--sp-text) var(--pad) 0}
-.lead{font-size:clamp(28px,2.6vw,37px);line-height:1.13;max-width:570px}
+.lead{font-size:clamp(28px,3.34vw,48px);line-height:1.13;max-width:740px}
 .body{max-width:511px}
 .body p+p{margin-top:1.25em}
 .body .h{margin-bottom:1.25em}
 
-figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
+figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px;color:#737373}
 .fig{padding:0 var(--pad);margin-top:var(--sp-media)}
 .fig img,.fig video,.duo img,.duo video,.side img,.side video{width:100%;border-radius:4px}
 .fig.narrow{max-width:1173px;margin-inline:auto}
@@ -216,7 +216,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
 .carousel .track img{display:block;flex:none;width:min(971px,67.43vw);max-width:none;border-radius:6px;scroll-snap-align:start;user-select:none;-webkit-user-drag:none}
 .carousel .track::after{content:"";flex:none;width:1px}
 .cbar{display:flex;justify-content:space-between;align-items:center;gap:var(--pad);padding:16px var(--pad) 0}
-.cbar .cap{font-size:18px;line-height:1.35;flex:1;min-width:0}
+.cbar .cap{font-size:18px;line-height:1.35;color:#737373;flex:1;min-width:0}
 .ctl{display:flex;align-items:center;gap:12px;flex:none}
 .ctl .prog{width:120px;height:2px;background:rgba(0,0,0,.15);position:relative;overflow:hidden}
 .ctl .prog i{position:absolute;inset:0 auto 0 0;width:25%;background:#000;transition:transform .3s,width .3s}
@@ -247,6 +247,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
   .preview{display:none}
   .about,.intro,.outcome,.side{grid-template-columns:1fr;gap:24px}
   .intro{padding-top:40px;row-gap:48px}
+  .lead{font-size:34px;line-height:1.1}
   .research .stack{display:contents}
   .cv{display:block;columns:2;column-gap:var(--pad);padding-top:40px}
   .cv>div{display:contents}
@@ -324,7 +325,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
     <h1>Adapt</h1>
   </section>
   <section class="intro">
-    <p class="lead">Adapt is an AI-powered tool that reshapes music to match your vision, from its length and mood to its structure and instrumentation.</p>
+    <p class="lead">Adapt is an <span style="white-space:nowrap">AI-powered</span> tool that reshapes music to match your vision, from its length and mood to its structure and instrumentation.</p>
     <div class="body">
       <p class="h">Background &amp; Process</p>
       <p>Epidemic Sound wanted to explore generative music in its product. We started from the technology rather than a user problem, and to respect artists and their craft, we chose to adapt existing catalog tracks instead of generating new ones. Our hypothesis: this could help when a track is almost right.</p>
@@ -394,7 +395,7 @@ figcaption{font-size:18px;line-height:1.35;margin-top:16px;max-width:640px}
     <h1>Studio</h1>
   </section>
   <section class="intro">
-    <p class="lead">An automated AI-powered feature which recommends complete, multi-layered soundscapes directly synced to video.</p>
+    <p class="lead">An automated <span style="white-space:nowrap">AI-powered</span> feature which recommends complete, <span style="white-space:nowrap">multi-layered</span> soundscapes directly synced to video.</p>
     <div class="body">
       <p class="h">Background &amp; Process</p>
       <p>As generative AI makes it easier than ever to prompt your way to music, Epidemic Sound must expand beyond being a music library to stay relevant. Research also showed that people struggle to find the right music and lack the knowledge to use sound effects well.</p>

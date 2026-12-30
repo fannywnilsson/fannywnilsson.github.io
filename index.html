@@ -347,7 +347,7 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 </main>
 
 <!-- CASE: ADAPT -->
-<main id="v-adapt" class="case" hidden data-tint="#292c31" data-ink="#fff">
+<main id="v-adapt" class="case" hidden data-tint="#9593a6" data-ink="#000">
   <section class="band">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
     <div class="navstage adstage" role="img" aria-label="The Adapt editor: stems expand, then the Adapt music and Adapt length panels open and close">
@@ -566,7 +566,7 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
 </main>
 
 <!-- CASE: DESIGN STRATEGY -->
-<main id="v-design-strategy" class="case" hidden>
+<main id="v-design-strategy" class="case" hidden data-tint="#f6d1d1" data-ink="#000" data-tint-at=".next">
   <section class="band right ds">
     <header class="bar"><a href="#">Fanny Wacklin Nilsson</a><nav class="links"><a href="#">Work</a><a href="#about">About</a></nav></header>
     <div class="shots"><img loading="lazy" decoding="async" src="img/ds-head.webp" alt="Soundtrack with Magic, title slide of the vision deck"></div>
@@ -645,7 +645,7 @@ figcaption,.cbar .cap{color:var(--cap,#737373);transition:color .9s ease}
   // the section with the carousel fades the page into the case colour
   const tint = () => {
     const m = document.querySelector('main.case:not([hidden])'), b = document.body;
-    const c = m && m.dataset.tint && m.querySelector('.carousel');
+    const c = m && m.dataset.tint && m.querySelector(m.dataset.tintAt || '.carousel');
     const on = c && c.getBoundingClientRect().top < innerHeight * .6;
     b.style.backgroundColor = on ? m.dataset.tint : '';
     b.style.color = on ? m.dataset.ink : '';
